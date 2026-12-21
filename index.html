@@ -45,18 +45,17 @@ const config={
 };
 </script>
 <script>
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
-    || (navigator.platform === "MacIntel"
-        && navigator.maxTouchPoints > 1);
-
-  if (isIOS) {
-    try {
-      delete WebAssembly.promising;
-      delete WebAssembly.Suspending;
-    } catch (e) {
-      console.warn(e);
-    }
+  try {
+    delete WebAssembly.promising;
+    delete WebAssembly.Suspending;
+  } catch (e) {
+    console.warn(e);
   }
+
+  document.querySelector(".version").textContent =
+    typeof WebAssembly.promising === "undefined"
+      ? "WEB 0.13.0 - JSPI OFF"
+      : "WEB 0.13.0 - JSPI ON";
 </script>
 
 <script src="TemplateData/launch.js"></script>
