@@ -44,6 +44,21 @@ const config={
   devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)
 };
 </script>
+<script>
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === "MacIntel"
+        && navigator.maxTouchPoints > 1);
+
+  if (isIOS) {
+    try {
+      delete WebAssembly.promising;
+      delete WebAssembly.Suspending;
+    } catch (e) {
+      console.warn(e);
+    }
+  }
+</script>
+
 <script src="TemplateData/launch.js"></script>
   <script>
   (() => {
