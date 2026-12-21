@@ -45,5 +45,18 @@ const config={
 };
 </script>
 <script src="TemplateData/launch.js"></script>
+  <script>
+  (() => {
+    const btn = document.getElementById("fullscreen");
+    const arena = document.getElementById("stage");
+
+    if (btn && arena) {
+      btn.textContent = "⛶ Fullscreen";
+      btn.style.fontSize = "14px";
+      btn.hidden = !(document.fullscreenEnabled &&
+                     arena.requestFullscreen);
+    }
+  })();
+</script>
 </body>
 </html>
